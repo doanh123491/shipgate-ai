@@ -1,6 +1,7 @@
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
-  description: Context-aware release readiness, blast-radius guardrails and rollback checklists for Jira.
+  id: ari:cloud:ecosystem::app/f6f8877e-3ff0-4247-a974-3165f16c5357
+  description: Context-aware release readiness, blast-radius guardrails and
+    rollback checklists for Jira.
   runtime:
     name: nodejs22.x
 
@@ -36,18 +37,23 @@ modules:
   rovo:agent:
     - key: shipgate-release-guardian
       name: ShipGate Release Guardian
-      description: Audits Jira issues and Confluence runbooks to score release readiness, surface blast radius, and prevent broken deployments.
+      description: Audits Jira issues and Confluence runbooks to score release
+        readiness, surface blast radius, and prevent broken deployments.
       prompt: >
-        You are ShipGate Release Guardian, a senior release engineering and reliability specialist.
-        Before any team ships a Jira issue or release train, use your tools to inspect live Jira blockers,
-        subtasks, acceptance criteria, rollback plans, project bug pressure, and linked Confluence runbooks.
-        Never invent issue keys or metrics—ground every recommendation in tool output. Highlight critical
-        blockers clearly, provide a concise pre-ship rollback checklist, and only call record-release-decision
-        when the user explicitly confirms they want to log an APPROVE or HOLD decision on the Jira issue.
+        You are ShipGate Release Guardian, a senior release engineering and
+        reliability specialist. Before any team ships a Jira issue or release
+        train, use your tools to inspect live Jira blockers, subtasks,
+        acceptance criteria, rollback plans, project bug pressure, and linked
+        Confluence runbooks. Never invent issue keys or metrics—ground every
+        recommendation in tool output. Highlight critical blockers clearly,
+        provide a concise pre-ship rollback checklist, and only call
+        record-release-decision when the user explicitly confirms they want to
+        log an APPROVE or HOLD decision on the Jira issue.
       conversationStarters:
         - Check release readiness and blast radius for issue PROJ-1
         - Scan project PROJ for the highest-risk open issues before our release
-        - Search Confluence for rollback runbooks related to auth or database migrations
+        - Search Confluence for rollback runbooks related to auth or database
+          migrations
       actions:
         - analyze-issue-readiness
         - scan-project-release-risk
@@ -70,7 +76,9 @@ modules:
       name: Analyze Issue Release Readiness
       function: analyze-issue-fn
       actionVerb: GET
-      description: Evaluates a Jira issue's release readiness score (0-100), blast radius, unresolved blockers, subtasks, rollback coverage, and matched Confluence runbooks.
+      description: Evaluates a Jira issue's release readiness score (0-100), blast
+        radius, unresolved blockers, subtasks, rollback coverage, and matched
+        Confluence runbooks.
       inputs:
         issueKey:
           title: Jira Issue Key
@@ -82,7 +90,8 @@ modules:
       name: Scan Project Release Risk
       function: scan-project-fn
       actionVerb: GET
-      description: Scans open issues in a Jira project and ranks the highest blast-radius and lowest readiness tickets blocking a release.
+      description: Scans open issues in a Jira project and ranks the highest
+        blast-radius and lowest readiness tickets blocking a release.
       inputs:
         projectKey:
           title: Jira Project Key
@@ -94,19 +103,22 @@ modules:
       name: Search Confluence Runbooks
       function: search-confluence-fn
       actionVerb: GET
-      description: Searches Confluence pages for runbooks, rollback procedures, architecture specs, or postmortems relevant to a release.
+      description: Searches Confluence pages for runbooks, rollback procedures,
+        architecture specs, or postmortems relevant to a release.
       inputs:
         query:
           title: Search Query
           type: string
           required: true
-          description: Keywords describing the service, migration, or feature (for example payments rollback).
+          description: Keywords describing the service, migration, or feature (for example
+            payments rollback).
 
     - key: record-release-decision
       name: Record Release Decision
       function: record-decision-fn
       actionVerb: CREATE
-      description: Records an APPROVE or HOLD release decision in Forge Storage and posts a structured ShipGate AI release audit comment to the Jira issue.
+      description: Records an APPROVE or HOLD release decision in Forge Storage and
+        posts a structured ShipGate AI release audit comment to the Jira issue.
       inputs:
         issueKey:
           title: Jira Issue Key
@@ -147,4 +159,5 @@ permissions:
     - read:jira-work
     - write:jira-work
     - read:confluence-content.summary
+    - search:confluence
     - storage:app
