@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShipGate AI — Codegeist 2026 Interactive Forge, Rovo Agent & MCP Sandbox</title>
+    <style>
+      :root { --bg:#0b1220; --card:#111c32; --card2:#162440; --border:#253a61; --text:#eaf1ff; --muted:#95a8cc; --blue:#2684ff; --green:#36b37e; --amber:#ffab00; --red:#ff5630; --violet:#8777d9; }
+      * { box-sizing:border-box; }
+      body { margin:0; font-family:Inter,-apple-system,Segoe UI,sans-serif; background:radial-gradient(circle at 12% 0%, rgba(38,132,255,.16), transparent 36%), var(--bg); color:var(--text); }
+      .wrap { max-width:1240px; margin:0 auto; padding:20px 22px 44px; }
+      .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--border); margin-bottom:18px; }
+      h1 { margin:0; font-size:1.5rem; display:flex; align-items:center; gap:10px; }
+      .sub { margin:4px 0 0; color:var(--muted); font-size:.88rem; }
+      .pills { display:flex; flex-wrap:wrap; gap:8px; }
+      .pill { padding:5px 11px; border-radius:999px; font-size:.76rem; font-weight:700; border:1px solid var(--border); background:var(--card); }
+      .pill-blue { border-color:rgba(38,132,255,.5); background:rgba(38,132,255,.14); color:#8bc0ff; }
+      .pill-violet { border-color:rgba(135,119,217,.5); background:rgba(135,119,217,.16); color:#d0c8ff; }
+      .grid { display:grid; grid-template-columns:1.25fr .75fr; gap:16px; margin-bottom:16px; }
+      @media(max-width:960px){ .grid{ grid-template-columns:1fr; } }
+      .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:16px; }
+      .card h2 { margin:0 0 6px; font-size:1.05rem; }
+      .btn-row { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+      button { border:1px solid var(--border); background:var(--card2); color:var(--text); padding:8px 13px; border-radius:8px; font-weight:700; font-size:.82rem; cursor:pointer; }
+      button:hover { border-color:var(--blue); }
+      button.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
+      button.danger { background:rgba(255,86,48,.16); border-color:var(--red); color:#ff9d87; }
+      button.success { background:rgba(54,179,126,.16); border-color:var(--green); color:#79e2b3; }
+      button.active { border-color:var(--blue); background:rgba(38,132,255,.22); color:#bfe0ff; }
+      .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:.72rem; font-weight:800; }
+      .b-green { background:rgba(54,179,126,.18); color:#79e2b3; }
+      .b-amber { background:rgba(255,171,0,.18); color:#ffd369; }
+      .b-red { background:rgba(255,86,48,.2); color:#ff9d87; }
+      .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:12px 0; }
+      .kpi { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:11px 13px; }
+      .kpi-l { font-size:.7rem; color:var(--muted); text-transform:uppercase; font-weight:700; }
+      .kpi-v { font-size:1.25rem; font-weight:800; margin-top:4px; }
+      table { width:100%; border-collapse:collapse; font-size:.84rem; }
+      th { text-align:left; color:var(--muted); font-size:.72rem; text-transform:uppercase; padding:8px; border-bottom:1px solid var(--border); }
+      td { padding:8px; border-bottom:1px solid rgba(37,58,97,.5); vertical-align:top; }
+      pre { background:#080e1a; border:1px solid var(--border); border-radius:10px; padding:12px; font-size:.77rem; overflow:auto; max-height:260px; color:#cfe0ff; margin:0; }
+      .list { margin:6px 0 0; padding-left:18px; font-size:.86rem; color:#d9e6ff; }
+      .list li { margin-bottom:5px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="top">
+        <div>
+          <h1>ShipGate AI <span class="badge b-green">Codegeist 2026</span></h1>
+          <p class="sub">Context-Aware Release Readiness, Blast-Radius &amp; Incident Guardrail for Jira, Confluence, Rovo Agent &amp; Atlassian MCP (<code>rovo:mcp</code>)</p>
+        </div>
+        <div class="pills">
+          <span class="pill pill-blue">jira:issuePanel · jira:projectPage</span>
+          <span class="pill pill-violet">rovo:agent · rovo:mcp · 4 Actions</span>
+          <span class="pill">Forge UI Kit + KVS Storage</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <section class="card" style="margin-bottom:0">
+          <h2>1. Jira Issue Panel — Live Context Release Guardrail</h2>
+          <p class="sub">Select a realistic Jira issue to run the exact Forge <code>readinessEngine</code> (7 guardrails, ADF parser, blast radius &amp; rollback checklist).</p>
+          <div id="issueBtns" class="btn-row"></div>
+          <div class="kpis">
+            <div class="kpi"><div class="kpi-l">Readiness Score</div><div id="kScore" class="kpi-v">—</div></div>
+            <div class="kpi"><div class="kpi-l">Verdict</div><div id="kVerdict" class="kpi-v">—</div></div>
+            <div class="kpi"><div class="kpi-l">Blast Radius</div><div id="kBlast" class="kpi-v">—</div></div>
+            <div class="kpi"><div class="kpi-l">Open Blockers</div><div id="kBlockers" class="kpi-v">—</div></div>
+          </div>
+          <div class="btn-row">
+            <button id="approveBtn" class="success">Approve Release (Forge KVS)</button>
+            <button id="holdBtn" class="danger">Hold Release (Forge KVS)</button>
+          </div>
+          <table>
+            <thead><tr><th>Guardrail</th><th>Status</th><th>Evidence</th></tr></thead>
+            <tbody id="checksBody"></tbody>
+          </table>
+        </section>
+
+        <section class="card" style="margin-bottom:0">
+          <h2>2. Tailored Rollback Checklist &amp; Confluence Runbooks</h2>
+          <ul id="checklistEl" class="list"></ul>
+          <h2 style="margin-top:16px">Matched Confluence Context</h2>
+          <ul id="docsEl" class="list"></ul>
+          <h2 style="margin-top:16px">Generated Jira ADF Release Brief</h2>
+          <pre id="adfBox"></pre>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>3. Jira Project Page — Release Command Center (Project: ENG)</h2>
+        <p class="sub">Ranks open sprint issues by readiness score, blast radius, and unresolved blockers.</p>
+        <table>
+          <thead><tr><th>Issue</th><th>Summary</th><th>Score</th><th>Blast Radius</th><th>Verdict</th><th>Open Blockers</th></tr></thead>
+          <tbody id="projectBody"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>4. Live Atlassian MCP (<code>rovo:mcp</code>) &amp; Rovo Agent Tool Inspector</h2>
+        <p class="sub">Inspect the exact JSON-RPC tool definitions and live outputs exposed by <code>shipgate-mcp-server</code> (<code>tag: shipgate</code>).</p>
+        <div class="btn-row">
+          <button class="primary" onclick="runMcp('tools/list')">MCP tools/list</button>
+          <button onclick="runMcp('tools/call', 'shipgate:analyze-issue-readiness', { issueKey: currentKey })">Call analyze-issue-readiness</button>
+          <button onclick="runMcp('tools/call', 'shipgate:scan-project-release-risk', { projectKey: 'ENG' })">Call scan-project-release-risk</button>
+          <button onclick="runMcp('tools/call', 'shipgate:search-confluence-runbooks', { query: 'migration rollback' })">Call search-confluence-runbooks</button>
+        </div>
+        <pre id="mcpBox">Click any MCP tool button above to inspect live JSON output...</pre>
+      </section>
+    </div>
+
+    <script>
+      let currentKey = 'ENG-402';
+      function badgeCls(v){ return (v==='READY_TO_SHIP'||v==='PASS'||v==='LOW')?'b-green':(v==='SHIP_WITH_CAUTION'||v==='MEDIUM'||v==='HIGH')?'b-amber':'b-red'; }
+      async function loadIssues(){
+        const d = await fetch('/api/issues').then(r=>r.json());
+        document.getElementById('issueBtns').innerHTML = d.issues.map(i =>
+          `<button class="${i.key===currentKey?'active':''}" onclick="selectIssue('${i.key}')">${i.key} · ${i.priority}</button>`
+        ).join('');
+      }
+      async function selectIssue(key){
+        currentKey = key;
+        await loadIssues();
+        const res = await fetch('/api/audit', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ issueKey: key }) }).then(r=>r.json());
+        const r = res.report;
+        document.getElementById('kScore').textContent = `${r.readinessScore}/100`;
+        document.getElementById('kVerdict').innerHTML = `<span class="badge ${badgeCls(r.verdict)}">${r.verdict}</span>`;
+        document.getElementById('kBlast').innerHTML = `<span class="badge ${badgeCls(r.blastRadius)}">${r.blastRadius}</span>`;
+        document.getElementById('kBlockers').textContent = r.openBlockers.length;
+        document.getElementById('checksBody').innerHTML = r.checks.map(c =>
+          `<tr><td><strong>${c.title}</strong></td><td><span class="badge ${badgeCls(c.passed?'PASS':c.severity)}">${c.passed?'PASS':c.severity}</span></td><td>${c.detail}</td></tr>`
+        ).join('');
+        document.getElementById('checklistEl').innerHTML = r.checklist.map(x => `<li>${x}</li>`).join('');
+        document.getElementById('docsEl').innerHTML = r.confluenceDocs.length
+          ? r.confluenceDocs.map(d => `<li><strong>[${d.spaceKey}]</strong> ${d.title}</li>`).join('')
+          : '<li>No linked Confluence runbooks matched.</li>';
+        document.getElementById('adfBox').textContent = JSON.stringify(res.adfComment, null, 2);
+      }
+      async function loadProject(){
+        const res = await fetch('/api/project-scan').then(r=>r.json());
+        document.getElementById('projectBody').innerHTML = res.summary.topRiskIssues.map(r =>
+          `<tr><td><strong>${r.issueKey}</strong></td><td>${r.summary}</td><td>${r.readinessScore}/100</td><td><span class="badge ${badgeCls(r.blastRadius)}">${r.blastRadius}</span></td><td><span class="badge ${badgeCls(r.verdict)}">${r.verdict}</span></td><td>${r.openBlockers.map(b=>b.key).join(', ')||'None'}</td></tr>`
+        ).join('');
+      }
+      async function recordDecision(decision){
+        await fetch('/api/decision', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ issueKey: currentKey, decision }) });
+        await selectIssue(currentKey);
+      }
+      async function runMcp(method, name, args){
+        const body = method === 'tools/list' ? { jsonrpc:'2.0', id:1, method } : { jsonrpc:'2.0', id:2, method, params:{ name, arguments: args } };
+        const res = await fetch('/mcp', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) }).then(r=>r.json());
+        document.getElementById('mcpBox').textContent = JSON.stringify({ request: body, response: res }, null, 2);
+      }
+      document.getElementById('approveBtn').onclick = () => recordDecision('APPROVE');
+      document.getElementById('holdBtn').onclick = () => recordDecision('HOLD');
+      loadIssues().then(() => selectIssue('ENG-402'));
+      loadProject();
+    </script>
+  </body>
+</html>

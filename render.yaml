@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: shipgate-ai
+    runtime: node
+    plan: free
+    buildCommand: npm test
+    startCommand: node sandbox/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
