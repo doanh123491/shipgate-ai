@@ -56,6 +56,7 @@ function evaluateIssueReadiness({
   const descriptionText = extractAdfText(fields.description);
   const commentsText = (fields.comment?.comments || [])
     .map((c) => extractAdfText(c.body))
+    .filter((txt) => !/^ShipGate AI Release Audit/i.test(txt.trim()))
     .join('\n');
   const combinedText = `${summary}\n${descriptionText}\n${commentsText}`;
 

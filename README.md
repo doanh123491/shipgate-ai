@@ -44,13 +44,16 @@ flowchart LR
 
 ## Live Screenshots
 
-### 1. Jira Issue Panel — `HOLD_RELEASE` (`21/100`) · Blast Radius `CRITICAL` · Rollback Checklist & ADF Brief
-![ShipGate AI Hold Release Guardrail](docs/screenshots/01-hold-release.png)
+### 1. Live Inside Jira Cloud — `ShipGate AI Release Guardrail` (`HOLD_RELEASE` · `23/100` · `CRITICAL`)
+![ShipGate AI Live Jira Issue Panel](docs/screenshots/04-jira-live-panel.png)
 
-### 2. Jira Issue Panel (`READY_TO_SHIP`) & Project Release Command Center
-![ShipGate AI Ready To Ship and Project Center](docs/screenshots/02-ready-project.png)
+### 2. Live Inside Jira Cloud — Forge KVS Audit Trail & Posted Jira ADF Comment (`Comment #10000`)
+![ShipGate AI Live Jira KVS and ADF Comment](docs/screenshots/05-jira-live-kvs-comment.png)
 
-### 3. Live Atlassian MCP (`rovo:mcp`) & Rovo Agent Tool Inspector
+### 3. Live Inside Jira Cloud — `ShipGate Release Center` Project Command Center (`ENG`)
+![ShipGate AI Live Jira Release Center](docs/screenshots/06-jira-live-release-center.png)
+
+### 4. Interactive Sandbox — `HOLD_RELEASE`, `READY_TO_SHIP` & Live MCP (`rovo:mcp`) Inspector
 ![ShipGate AI MCP Inspector](docs/screenshots/03-mcp-inspector.png)
 
 ---
